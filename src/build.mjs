@@ -849,18 +849,23 @@ function privacyPage() {
 }
 
 function notFoundPage() {
-  const rel = '/';
-  const nav = [['/#branches', 'Філії'], ['/#program', 'Програма'], ['/tsiny/', 'Ціни'], ['/#faq', 'Питання'], ['/kontakty/', 'Контакти']];
+  // 404 is served for any missing URL, so paths are resolved against a <base>
+  // set from the site root (also works when hosted in a sub-folder, e.g. GitHub Pages).
+  const rel = '';
+  const nav = [['./#branches', 'Філії'], ['./#program', 'Програма'], ['tsiny/', 'Ціни'], ['./#faq', 'Питання'], ['kontakty/', 'Контакти']];
   const body = `
 <section class="phero phero--404">
   <div class="wrap">
     <p class="e404">404</p>
     <h1 class="display display--md">Схоже, ви звернули не туди${dot}</h1>
     <p class="hero__lead">Такої сторінки немає. Оберіть філію або поверніться на головну.</p>
-    <div class="btn-row"><a class="btn btn--primary btn--lg" href="/">На головну ${icon('arrow', 'btn__arrow')}</a><a class="btn btn--ghost-light btn--lg" href="/kontakty/">Контакти філій</a></div>
+    <div class="btn-row"><a class="btn btn--primary btn--lg" href="./">На головну ${icon('arrow', 'btn__arrow')}</a><a class="btn btn--ghost-light btn--lg" href="kontakty/">Контакти філій</a></div>
   </div>
 </section>`;
-  return layout({ rel, nav, body, title: 'Сторінку не знайдено — автошкола Driving', description: 'Сторінку не знайдено.', canonical: `${SITE.domain}/404.html` }).replace('content="index, follow"', 'content="noindex"');
+  return layout({ rel, nav, body, title: 'Сторінку не знайдено — автошкола Driving', description: 'Сторінку не знайдено.', canonical: `${SITE.domain}/404.html` })
+    .replace('content="index, follow"', 'content="noindex"')
+    .replace('<meta charset="utf-8">', `<meta charset="utf-8">
+<script>(function(){var s=location.pathname.split('/')[1],b=document.createElement('base');b.href=/\\.github\\.io$/.test(location.hostname)&&s?'/'+s+'/':'/';document.head.appendChild(b);})();</script>`);
 }
 
 /* ------------------------------------------------------------- write files */
